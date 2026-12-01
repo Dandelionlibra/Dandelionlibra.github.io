@@ -2,7 +2,7 @@
 title: 工業場域 WiFi CSI 感測論文導讀 — 人員偵測、人數計數與機台活動
 description: 導讀《WiFi-CSI Sensing for Human Presence and Machine Activity in Industrial Environments》，整理在真實工廠中以 WiFi CSI 與 CNN 進行人員偵測、人數計數，並比較 20 MHz 與 80 MHz 頻寬的實驗設計與結果。
 slug: wifi-csi-industrial-sensing-review
-date: 2026-12-01 10:00:00+0800
+date: 2026-12-01 09:00:00+0800
 categories:
     - paper
 tags:

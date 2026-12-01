@@ -2,7 +2,7 @@
 title: WiFace 論文導讀 — 用 WiFi 訊號辨識臉部表情
 description: "導讀《WiFace: Facial Expression Recognition Using Wi-Fi Signals》，整理其以 WiFi CSI 振幅辨識 6 種臉部表情的四段式架構（前處理、偵測、特徵擷取、分類）、實驗結果與限制，並與工業場域 WiFi 感測論文對照。"
 slug: wiface-paper-review
-date: 2026-12-01 10:30:00+0800
+date: 2026-12-01 09:10:00+0800
 categories:
     - paper
 tags:
