@@ -1,0 +1,116 @@
+# 個人履歷資料：/resume 頁面由 layouts/_default/resume.html 讀取本檔產生。
+# 空字串或省略的欄位不會顯示。related 以文章 front matter 的 slug 對應。
+
+name: 林雨臻
+name_en: Yu-Chen Lin
+headline: 國立中正大學 電機工程學系 計算機組 碩士生
+interests: 影像辨識 · 情緒 / 微表情辨識 · RAG 檢索系統
+photo: img/avatar.png        # assets/ 下的路徑
+email: ""
+pdf: ""                      # 例如 /files/resume.pdf（放在 static/files/）
+github: https://github.com/Dandelionlibra
+updated: "2026.12"
+
+highlights:
+  - label: 國際會議論文
+    value: APSIPA ASC 2025
+    note: 第一作者 · Singapore
+  - label: 企業實習
+    value: 2 段
+    note: 萬海航運 · 訊力科技 AI 部門
+  - label: 競賽
+    value: DevJam 第一名
+    note: 2025 GDG On Campus 黑客松
+
+about: >-
+  中原大學資訊工程學系畢業，現為中正大學電機工程學系計算機組碩士生。
+  大學專題以 VideoMamba 研究微表情辨識，提出區域增強方法 RSMix，以第一作者發表於 APSIPA ASC 2025。
+  曾於訊力科技 AI 部門建構 LightRAG 問答系統 POC，熟悉把研究成果轉成可落地的應用。
+  研究興趣為影像識別與情緒辨識，希望應用在人機互動與心理輔助。
+
+education:
+  - school: 國立中正大學
+    degree: 電機工程學系 計算機組 碩士班
+    period: 2026.09 – 現在
+  - school: 中原大學
+    degree: 資訊工程學系 學士
+    period: 2022.09 – 2026.06
+    details:
+      - 系排名 20 / 122（前 16.3%）· 歷年平均 87.17
+      - 先修研究所課程：資料庫系統、UNIX 系統導論、高等資料探勘、人工智慧實務、資料科學、生成式人工智慧
+
+experience:
+  - org: 萬海航運
+    role: 暑期實習生
+    period: 2026.07 – 2026.08
+    primary: true
+    points: []
+  - org: 訊力科技
+    role: AI 部門 實習生
+    period: 2025.07 – 2025.10
+    primary: true
+    points:
+      - 研究並建構基於 LightRAG 的問答系統 POC
+      - 負責資料前處理、知識庫建構、串接檢索與重排序（reranker）
+      - 評估不同模型對系統表現的影響，熟悉系統整合與部署流程
+    related:
+      - lightrag-api-server-tutorial
+      - graphrag-lightrag-compare
+      - bge-reranker-hf-flagembedding-note
+  - org: 桃園 AI University
+    role: 114-1 期實習生計畫
+    period: "2025"
+    points:
+      - 16 週 AI 共創實作演練
+  - org: 校內經歷
+    role: ""
+    period: ""
+    points:
+      - Google 學生開發者社團（GDSC）副社長、教學組長、總務：規劃社課並帶領實作
+      - 113-1 資料結構課程助教（課守）
+      - 112-2 協助田筱榮老師製作教育部新型態資安實務示範課程教材
+      - Solidity 2024 暑期共學計畫
+
+publications:
+  - title: Micro-expression Recognition Using VideoMamba and Regional Selective Mixup
+    method: RSMix
+    authors: Yu-Chen Lin, Yi-Jing Chen, Chih-Chang Yu, Hsu-Yung Cheng
+    me: Yu-Chen Lin
+    venue: 2025 APSIPA ASC, Singapore
+    pages: pp. 1164–1169
+    doi: 10.1109/APSIPAASC65261.2025.11249214
+    url: https://ieeexplore.ieee.org/document/11249214/
+    summary: >-
+      以 VideoMamba 為核心，利用臉部動作單元（Action Units）將含表情變化的局部區域與無表情的剩餘區域結合，
+      保留微表情關鍵特徵，解決樣本不足的問題。
+    keywords: [VideoMamba, Micro-expression, Data Augmentation]
+    related:
+      - Micro_Facial_Expression
+      - wiface-paper-review
+
+awards:
+  - name: GDG On Campus 黑客松 DevJam · 其他 Google 技術組
+    result: 第一名
+    year: "2025"
+  - name: 郵政大數據競賽
+    result: 優等獎
+    year: "2024"
+  - name: 全國大專電腦軟體設計競賽 NCPC
+    result: 決賽
+    year: 113 年度
+  - name: Google Solution Challenge 亞太地區 · 參賽
+    year: "2025"
+  - name: NASA Space Apps Challenge · 參賽
+    year: "2025"
+  - name: CPE 大學程式能力檢定 3 題（370 / 2515，前 14.7%）
+  - name: TOEIC 755
+
+skills:
+  - group: 程式語言
+    items: [C / C++, Python, Java, Verilog]
+  - group: AI / 影像
+    items: [PyTorch, VideoMamba, LightRAG, LangChain, Ollama, Reranker]
+  - group: 資料庫 / 後端
+    items: [MySQL, PostgreSQL, FastAPI]
+  - group: 工具
+    items: [Git, Docker, Linux, SSH]

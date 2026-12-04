@@ -1,0 +1,129 @@
+{{ define "body-class" }}template-resume{{ end }}
+
+{{ define "main" }}
+{{- $r := hugo.Data.resume -}}
+<div class="resume">
+
+    <section class="resume-card resume-header">
+        {{- with $r.photo }}{{ with resources.Get . }}
+            {{- $img := .Fill "240x240" -}}
+            <img class="resume-photo" src="{{ $img.RelPermalink }}" width="120" height="120" alt="{{ $r.name }}">
+        {{- end }}{{ end }}
+        <div class="resume-identity">
+            <h1 class="resume-name">{{ $r.name }}{{ with $r.name_en }} <span>{{ . }}</span>{{ end }}</h1>
+            {{ with $r.headline }}<p class="resume-headline">{{ . }}</p>{{ end }}
+            {{ with $r.interests }}<p class="resume-interests">{{ . }}</p>{{ end }}
+            <div class="resume-actions">
+                {{ with $r.pdf }}<a class="resume-btn resume-btn--primary" href="{{ . | relURL }}" download>{{ partial "helper/icon" "archives" }}下載 PDF 履歷</a>{{ end }}
+                {{ with $r.github }}<a class="resume-btn" href="{{ . }}" target="_blank" rel="noopener">{{ partial "helper/icon" "brand-github" }}GitHub</a>{{ end }}
+                {{ with $r.email }}<a class="resume-btn" href="mailto:{{ . }}">{{ . }}</a>{{ end }}
+            </div>
+        </div>
+    </section>
+
+    {{ with $r.highlights }}
+    <section class="resume-highlights">
+        {{ range . }}
+        <div class="resume-card resume-highlight">
+            <span class="resume-muted">{{ .label }}</span>
+            <strong>{{ .value }}</strong>
+            <span>{{ .note }}</span>
+        </div>
+        {{ end }}
+    </section>
+    {{ end }}
+
+    {{ with $r.about }}
+    <section class="resume-card">
+        <h2 class="resume-section-title">關於我</h2>
+        <p class="resume-text">{{ . }}</p>
+    </section>
+    {{ end }}
+
+    {{ with $r.education }}
+    <section class="resume-card">
+        <h2 class="resume-section-title">學歷</h2>
+        <div class="resume-rows">
+        {{ range . }}
+            <div class="resume-row">
+                <div>
+                    <h3 class="resume-item-title">{{ .school }} · {{ .degree }}</h3>
+                    {{ with .details }}<ul class="resume-list resume-list--plain">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
+                </div>
+                <span class="resume-period">{{ .period }}</span>
+            </div>
+        {{ end }}
+        </div>
+    </section>
+    {{ end }}
+
+    {{ with $r.experience }}
+    <section class="resume-card">
+        <h2 class="resume-section-title">實習與經歷</h2>
+        <ol class="resume-timeline">
+        {{ range . }}
+            <li class="{{ if .primary }}is-primary{{ end }}">
+                <div class="resume-row">
+                    <h3 class="resume-item-title">{{ .org }}{{ with .role }} · {{ . }}{{ end }}</h3>
+                    {{ with .period }}<span class="resume-period">{{ . }}</span>{{ end }}
+                </div>
+                {{ with .points }}<ul class="resume-list">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
+                {{ partial "resume/related.html" .related }}
+            </li>
+        {{ end }}
+        </ol>
+    </section>
+    {{ end }}
+
+    {{ with $r.publications }}
+    <section class="resume-card">
+        <h2 class="resume-section-title">研究與發表</h2>
+        {{ range . }}
+        <article class="resume-pub">
+            <h3 class="resume-item-title">{{ or .title .method }}</h3>
+            <p class="resume-muted">
+                {{- $me := .me -}}
+                {{- range $i, $a := split .authors ", " }}{{ if $i }}, {{ end }}{{ if eq $a $me }}<strong>{{ $a }}</strong>{{ else }}{{ $a }}{{ end }}{{ end -}}
+                <br>{{ .venue }}{{ with .pages }} · {{ . }}{{ end }}{{ with .doi }} · DOI {{ . }}{{ end }}
+            </p>
+            {{ with .summary }}<p class="resume-text">{{ . }}</p>{{ end }}
+            <div class="resume-pub-footer">
+                <div class="resume-chips">{{ range .keywords }}<span class="resume-chip">{{ . }}</span>{{ end }}</div>
+                {{ with .url }}<a class="resume-btn resume-btn--primary" href="{{ . }}" target="_blank" rel="noopener">IEEE Xplore 全文 →</a>{{ end }}
+            </div>
+            {{ partial "resume/related.html" .related }}
+        </article>
+        {{ end }}
+    </section>
+    {{ end }}
+
+    {{ with $r.awards }}
+    <section class="resume-card">
+        <h2 class="resume-section-title">競賽與證照</h2>
+        <ul class="resume-awards">
+        {{ range . }}
+            <li><span>{{ .name }}{{ with .result }} <strong class="resume-accent">{{ . }}</strong>{{ end }}</span><span class="resume-period">{{ .year }}</span></li>
+        {{ end }}
+        </ul>
+    </section>
+    {{ end }}
+
+    {{ with $r.skills }}
+    <section class="resume-card">
+        <h2 class="resume-section-title">技能</h2>
+        <div class="resume-skills">
+        {{ range . }}
+            <div>
+                <h3 class="resume-skill-group">{{ .group }}</h3>
+                <div class="resume-chips">{{ range .items }}<span class="resume-chip">{{ . }}</span>{{ end }}</div>
+            </div>
+        {{ end }}
+        </div>
+    </section>
+    {{ end }}
+
+    {{ with $r.updated }}<p class="resume-updated">最後更新：{{ . }}</p>{{ end }}
+</div>
+
+{{ partialCached "footer/footer" . }}
+{{ end }}

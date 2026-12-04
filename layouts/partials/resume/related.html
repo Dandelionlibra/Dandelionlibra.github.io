@@ -1,0 +1,14 @@
+{{- /* 傳入文章 slug 陣列，輸出「相關文章」連結；找不到的 slug 會在建置時警告 */ -}}
+{{- with . -}}
+{{- $links := slice -}}
+{{- range . -}}
+    {{- $slug := . -}}
+    {{- with where site.RegularPages "Params.slug" $slug -}}
+        {{- $p := index . 0 -}}
+        {{- $links = $links | append (printf `<a href="%s">%s</a>` $p.RelPermalink (htmlEscape $p.Title)) -}}
+    {{- else -}}
+        {{- warnf "resume: related post with slug %q not found" $slug -}}
+    {{- end -}}
+{{- end -}}
+{{- with $links }}<p class="resume-related">相關文章：{{ delimit . " · " | safeHTML }}</p>{{ end -}}
+{{- end -}}

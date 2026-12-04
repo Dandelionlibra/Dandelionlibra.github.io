@@ -35,9 +35,18 @@ icon = "brand-github"
 newTab = true
 
 [[menu.main]]
+name = "Resume"
+url = "/resume/"
+weight = 2
+identifier = "resume"
+[menu.main.params]
+icon = "resume"
+newTab = false
+
+[[menu.main]]
 name = "About"
 url = "/about"
-weight = 2
+weight = 3
 identifier = "about"
 [menu.main.params]
 icon = "user"
