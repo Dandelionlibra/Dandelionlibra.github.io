@@ -1,0 +1,22 @@
+{{- /* 首頁搜尋 / 篩選用的文章索引，輸出於 /index.json */ -}}
+{{- $pages := where site.RegularPages "Type" "in" site.Params.mainSections -}}
+{{- $notHidden := where site.RegularPages "Params.hidden" "!=" true -}}
+{{- $filtered := ($pages | intersect $notHidden).ByDate.Reverse -}}
+{{- $dateFormat := or site.Params.dateFormat.published "Jan 02, 2006" -}}
+{{- $result := slice -}}
+{{- range $filtered -}}
+    {{- $cats := slice -}}
+    {{- range .GetTerms "categories" -}}{{- $cats = $cats | append (dict "name" .LinkTitle "url" .RelPermalink) -}}{{- end -}}
+    {{- $tags := slice -}}
+    {{- range .GetTerms "tags" -}}{{- $tags = $tags | append (dict "name" .LinkTitle "url" .RelPermalink) -}}{{- end -}}
+    {{- $result = $result | append (dict
+        "title" .Title
+        "url" .RelPermalink
+        "date" (.Date | time.Format $dateFormat)
+        "description" (.Params.description | default "")
+        "readingTime" (T "article.readingTime" .ReadingTime)
+        "categories" $cats
+        "tags" $tags
+    ) -}}
+{{- end -}}
+{{- jsonify $result -}}

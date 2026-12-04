@@ -1,0 +1,72 @@
+{{- /*
+    首頁搜尋 + 分類 / 標籤篩選面板。
+    參數：pages = 首頁會列出的文章（已排除 hidden）。
+    篩選邏輯在 assets/ts/custom.ts，資料來源為 /index.json。
+*/ -}}
+{{- $pages := .pages -}}
+{{- $tagLimit := 12 -}}
+
+<section class="post-filter" id="post-filter" data-index="{{ "index.json" | relURL }}" aria-label="搜尋與篩選文章">
+    <div class="post-filter__search">
+        {{ partial "helper/icon" "search" }}
+        <label for="post-filter-q" class="post-filter__sr-only">搜尋文章</label>
+        <input id="post-filter-q" type="search" autocomplete="off"
+            placeholder="搜尋標題、摘要或標籤，例如 FastAPI、RAG…">
+        <kbd title="按 / 快速搜尋">/</kbd>
+    </div>
+
+    <div class="post-filter__group">
+        <h2 class="post-filter__label">分類</h2>
+        <div class="post-filter__chips" role="group" aria-label="分類">
+            <button type="button" class="post-filter__cat is-selected" data-pf-cat="" aria-pressed="true">
+                全部<span class="post-filter__count">{{ len $pages }}</span>
+            </button>
+            {{- range site.Taxonomies.categories.ByCount -}}
+                {{- $n := len (.Pages | intersect $pages) -}}
+                {{- if gt $n 0 }}
+            <button type="button" class="post-filter__cat" data-pf-cat="{{ .Page.LinkTitle }}" aria-pressed="false">
+                {{ .Page.LinkTitle }}<span class="post-filter__count">{{ $n }}</span>
+            </button>
+                {{- end -}}
+            {{- end }}
+        </div>
+    </div>
+
+    <div class="post-filter__group">
+        <div class="post-filter__group-head">
+            <h2 class="post-filter__label">標籤 <span>（可複選，需同時符合）</span></h2>
+            <a class="post-filter__more-link" href="{{ "tags/" | relLangURL }}">所有標籤 →</a>
+        </div>
+        <div class="post-filter__chips" role="group" aria-label="標籤">
+            {{- $i := 0 -}}
+            {{- range site.Taxonomies.tags.ByCount -}}
+                {{- $n := len (.Pages | intersect $pages) -}}
+                {{- if gt $n 0 }}
+            <button type="button" class="post-filter__tag{{ if ge $i $tagLimit }} is-extra{{ end }}" data-pf-tag="{{ .Page.LinkTitle }}" aria-pressed="false">
+                #{{ .Page.LinkTitle }}<span class="post-filter__count">{{ $n }}</span>
+            </button>
+                    {{- $i = add $i 1 -}}
+                {{- end -}}
+            {{- end }}
+            {{- if gt $i $tagLimit }}
+            <button type="button" class="post-filter__toggle" id="post-filter-more" aria-expanded="false">
+                顯示更多標籤（{{ sub $i $tagLimit }}）
+            </button>
+            {{- end }}
+        </div>
+    </div>
+</section>
+
+<div class="post-filter-status" id="post-filter-status" hidden>
+    <p id="post-filter-summary" aria-live="polite"></p>
+    <button type="button" id="post-filter-clear">清除篩選 ✕</button>
+</div>
+
+<section class="article-list" id="post-filter-results" hidden></section>
+
+<div class="post-filter-empty" id="post-filter-empty" hidden>
+    找不到符合條件的文章。<br>試試減少標籤，或改用其他關鍵字。
+</div>
+
+<template id="post-filter-icon-date">{{ partial "helper/icon" "date" }}</template>
+<template id="post-filter-icon-clock">{{ partial "helper/icon" "clock" }}</template>

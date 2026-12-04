@@ -1,0 +1,11 @@
+{{ $image := partialCached "helper/image" (dict "Context" . "Type" "articleList") .RelPermalink "articleList" }}
+<article class="{{ if $image.exists }}has-image{{ end }}">
+    {{ partial "article/components/header" . }}
+    {{- with .GetTerms "tags" }}
+    <footer class="post-filter-card-tags">
+        {{- range . }}
+        <a href="{{ .RelPermalink }}" data-pf-tag="{{ .LinkTitle }}">#{{ .LinkTitle }}</a>
+        {{- end }}
+    </footer>
+    {{- end }}
+</article>

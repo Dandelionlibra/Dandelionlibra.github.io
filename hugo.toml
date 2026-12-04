@@ -3,6 +3,10 @@ languageCode = 'zh-Hant-TW'
 title = 'YuChen'
 theme = 'stack'
 
+# JSON 輸出提供首頁搜尋 / 篩選用的文章索引（/index.json）
+[outputs]
+home = ["HTML", "RSS", "JSON"]
+
 [permalinks]
 post = "/:year/:month/:slug/"
 
@@ -44,9 +48,18 @@ icon = "resume"
 newTab = false
 
 [[menu.main]]
+name = "Tags"
+url = "/tags/"
+weight = 3
+identifier = "tags"
+[menu.main.params]
+icon = "tag"
+newTab = false
+
+[[menu.main]]
 name = "About"
 url = "/about"
-weight = 3
+weight = 4
 identifier = "about"
 [menu.main.params]
 icon = "user"
